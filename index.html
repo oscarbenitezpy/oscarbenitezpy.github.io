@@ -144,7 +144,7 @@
       color: var(--white);
     }
 
-    /* Hero en primer plano con tarjeta compacta y foto redonda */
+    /* Hero */
     .hero {
       padding: 56px 0 60px;
       background: linear-gradient(135deg, var(--white) 0%, var(--bg-soft) 100%);
@@ -209,6 +209,7 @@
     .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       background-color: var(--navy-primary);
       color: var(--white);
@@ -218,6 +219,8 @@
       padding: 13px 24px;
       border-radius: 8px;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -229,15 +232,17 @@
     .btn-secondary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       background-color: var(--white);
       border: 1px solid var(--navy-primary);
       color: var(--navy-primary);
       font-family: 'Open Sans', sans-serif;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 12px 20px;
+      font-size: 0.86rem;
+      padding: 10px 16px;
       border-radius: 8px;
       text-decoration: none;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
@@ -245,7 +250,7 @@
       background-color: var(--bg-soft);
     }
 
-    /* Tarjeta compacta con foto redonda */
+    /* Tarjeta foto */
     .portrait-card {
       max-width: 250px;
       width: 100%;
@@ -380,7 +385,7 @@
       border-radius: 8px;
       overflow: hidden;
       background: var(--bg-soft);
-      margin-bottom: 14px;
+      margin-bottom: 8px;
       border: 1px solid var(--border-soft);
     }
 
@@ -389,13 +394,14 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      cursor: pointer;
     }
 
     .gallery-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(6, 50, 107, 0.82);
+      background: rgba(6, 50, 107, 0.84);
       color: var(--white);
       border: none;
       width: 30px;
@@ -426,12 +432,36 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(4, 34, 74, 0.85);
+      background: rgba(4, 34, 74, 0.88);
       color: var(--white);
       font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .thumb-item {
+      width: 100%;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: all 0.15s ease;
+    }
+
+    .thumb-item:hover,
+    .thumb-item.active {
+      opacity: 1;
+      border-color: var(--navy-primary);
     }
 
     .prop-meta {
@@ -460,7 +490,7 @@
 
     .prop-list {
       list-style: none;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       color: var(--text-body);
       font-size: 0.88rem;
     }
@@ -468,6 +498,12 @@
     .prop-list li {
       padding: 6px 0;
       border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .btn-outline {
@@ -486,6 +522,188 @@
 
     .btn-outline:hover {
       background-color: var(--navy-deep);
+    }
+
+    /* Bloque de pedido de otras opciones */
+    .custom-search-box {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--navy-primary);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(6, 50, 107, 0.05);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .custom-search-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+
+    .custom-search-box h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .custom-search-box p {
+      color: var(--text-body);
+      font-size: 0.95rem;
+    }
+
+    .quick-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Modal de detalle en la misma página */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 34, 74, 0.72);
+      padding: 20px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--navy-primary);
+      border-radius: 12px;
+      max-width: 820px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(4, 34, 74, 0.25);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: var(--bg-soft);
+      color: var(--navy-primary);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--navy-primary);
+      color: var(--white);
+    }
+
+    .modal-main-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .modal-main-img-wrap {
+        height: 220px;
+      }
+    }
+
+    .modal-main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-caption {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .modal-thumbs {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .modal-thumbs {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .modal-thumb {
+      width: 100%;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.7;
+    }
+
+    .modal-thumb.active,
+    .modal-thumb:hover {
+      opacity: 1;
+      border-color: var(--navy-primary);
+    }
+
+    .modal-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .detail-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .detail-box h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .detail-box p {
+      font-size: 0.88rem;
+      color: var(--text-body);
     }
 
     /* Footer */
@@ -646,11 +864,14 @@
                 id="hpt-img"
                 src="assets/img/home-palace-tower/Vista%20edificio.avif"
                 alt="Home Palace Tower - Asunción"
+                onclick="openHptModal(hptIndex)"
               />
               <button type="button" class="gallery-btn prev" onclick="prevHptPhoto()" aria-label="Anterior">‹</button>
               <button type="button" class="gallery-btn next" onclick="nextHptPhoto()" aria-label="Siguiente">›</button>
               <span class="gallery-counter" id="hpt-counter">1 / 9</span>
             </div>
+
+            <div class="thumb-strip" id="hpt-card-thumbs"></div>
 
             <div class="prop-meta" id="c2-zone">Eje Corporativo • Asunción</div>
             <h3 id="c2-title">Home Palace Tower (Piso 5 + Cochera)</h3>
@@ -661,7 +882,12 @@
               <li id="c2-f3">Renta conv. 6,4%–7,1% neto anual · Temp. 5,9% neto anual</li>
             </ul>
           </div>
-          <a id="c2-btn" class="btn-outline" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20me%20interesa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Home%20Palace%20Tower%20(USD%20125.000)." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <div class="card-actions">
+            <button type="button" class="btn-secondary" id="c2-detail-btn" onclick="openHptModal(hptIndex)">
+              Ver ficha completa y 9 fotos
+            </button>
+            <a id="c2-btn" class="btn-outline" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20me%20interesa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Home%20Palace%20Tower%20(USD%20125.000)." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          </div>
         </div>
 
         <!-- Tarjeta 3 -->
@@ -679,8 +905,72 @@
           <a id="c3-btn" class="btn-outline" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20quisiera%20consultar%20por%20el%20terreno%20en%20Gran%20Asunci%C3%B3n." target="_blank" rel="noopener">Consultar por WhatsApp</a>
         </div>
       </div>
+
+      <!-- Bloque para pedir otras opciones a medida -->
+      <div class="custom-search-box" style="margin-top: 36px;">
+        <div>
+          <span class="section-tag" id="req-tag">Búsqueda a Medida</span>
+          <h3 id="req-title">¿Buscás otro monto, tipología o zona? Pedime opciones</h3>
+          <p id="req-desc">Si estas opciones no se ajustan exactamente a lo que necesitás, decime qué buscás —presupuesto, cantidad de dormitorios, objetivo de renta o zona en Asunción y Gran Asunción— y te preparo alternativas alineadas a tu criterio.</p>
+        </div>
+
+        <div class="quick-options-list">
+          <a id="req-opt1" class="btn-secondary" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20quiero%20pedir%20opciones%20de%20inversi%C3%B3n%20para%20renta%20en%20Asunci%C3%B3n%20o%20Gran%20Asunci%C3%B3n." target="_blank" rel="noopener">
+            Pedir opciones para inversión y renta
+          </a>
+          <a id="req-opt2" class="btn-secondary" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20estoy%20buscando%20otras%20unidades%20o%20proyectos%20con%20un%20presupuesto%20distinto." target="_blank" rel="noopener">
+            Consultar por otro presupuesto o tipología
+          </a>
+          <a id="req-opt3" class="btn-primary" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20quiero%20recibir%20otras%20opciones%20disponibles%20a%20medida." target="_blank" rel="noopener">
+            Solicitar opciones a medida por WhatsApp
+          </a>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- Modal de Ficha Completa y Galería -->
+  <div class="modal-backdrop" id="hpt-modal" onclick="closeHptModalOnBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="prop-meta" id="m-zone">Eje Corporativo • Asunción</span>
+          <h3 id="m-title">Home Palace Tower — Piso 5 + Cochera Piso 3</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeHptModal()" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="modal-main-img-wrap">
+        <img id="m-img" src="assets/img/home-palace-tower/Vista%20edificio.avif" alt="Home Palace Tower" />
+        <button type="button" class="gallery-btn prev" onclick="prevHptPhoto()" aria-label="Anterior">‹</button>
+        <button type="button" class="gallery-btn next" onclick="nextHptPhoto()" aria-label="Siguiente">›</button>
+        <span class="gallery-counter" id="m-counter">1 / 9</span>
+      </div>
+
+      <div class="modal-caption" id="m-caption">Vista del edificio</div>
+      <div class="modal-thumbs" id="m-thumbs"></div>
+
+      <div class="modal-details-grid">
+        <div class="detail-box">
+          <h4 id="m-d1-title">Unidad y Superficie</h4>
+          <p id="m-d1-text">Av. San Martín y San Juan XXIII (a 100 m del Shopping del Sol). 47,91 m² totales (43,90 m² propios + 4,01 m² balcón), 1 dorm, 1 baño y cochera en Piso 3.</p>
+        </div>
+        <div class="detail-box">
+          <h4 id="m-d2-title">Equipamiento Listo</h4>
+          <p id="m-d2-text">Amoblado completo, blanquería, cocina equipada y estación de trabajo con doble monitor de 27" y escritorio regulable.</p>
+        </div>
+        <div class="detail-box">
+          <h4 id="m-d3-title">Referencia de Renta (ACM)</h4>
+          <p id="m-d3-text">Inversión USD 125.000. Convencional (Gs. 5.000.000–5.500.000/mes, 11 meses): 6,4%–7,1% neto anual. Temporal (69% ocup.): 5,9% neto anual.</p>
+        </div>
+      </div>
+
+      <div class="hero-actions" style="justify-content: flex-end;">
+        <button type="button" class="btn-secondary" id="m-close-btn" onclick="closeHptModal()">Volver al portafolio</button>
+        <a class="btn-primary" id="m-wa-btn" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20vi%20la%20ficha%20de%20Home%20Palace%20Tower%20(USD%20125.000)%20y%20quiero%20m%C3%A1s%20detalles." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="container footer-flex">
@@ -705,25 +995,76 @@
 
   <script>
     const hptPhotos = [
-      "assets/img/home-palace-tower/Vista%20edificio.avif",
-      "assets/img/home-palace-tower/Estar%20balcon.avif",
-      "assets/img/home-palace-tower/Living%20comedor.avif",
-      "assets/img/home-palace-tower/Cocina.avif",
-      "assets/img/home-palace-tower/Ba%C3%B1o.avif",
-      "assets/img/home-palace-tower/Piscina%20deck%20termico.avif",
-      "assets/img/home-palace-tower/Solarium%20Piscina.avif",
-      "assets/img/home-palace-tower/Lobby.avif",
-      "assets/img/home-palace-tower/Vista%20panoramica.avif"
+      { src: "assets/img/home-palace-tower/Vista%20edificio.avif", label: { es: "Vista del edificio", pt: "Vista do edifício", en: "Building view" } },
+      { src: "assets/img/home-palace-tower/Estar%20balcon.avif", label: { es: "Estar y balcón", pt: "Estar e varanda", en: "Living & balcony" } },
+      { src: "assets/img/home-palace-tower/Living%20comedor.avif", label: { es: "Living y comedor", pt: "Sala de estar e jantar", en: "Living & dining room" } },
+      { src: "assets/img/home-palace-tower/Cocina.avif", label: { es: "Cocina equipada", pt: "Cozinha equipada", en: "Equipped kitchen" } },
+      { src: "assets/img/home-palace-tower/Ba%C3%B1o.avif", label: { es: "Baño", pt: "Banheiro", en: "Bathroom" } },
+      { src: "assets/img/home-palace-tower/Piscina%20deck%20termico.avif", label: { es: "Piscina y deck térmico", pt: "Piscina e deck térmico", en: "Pool & thermal deck" } },
+      { src: "assets/img/home-palace-tower/Solarium%20Piscina.avif", label: { es: "Solárium y piscina", pt: "Solário e piscina", en: "Solarium & pool" } },
+      { src: "assets/img/home-palace-tower/Lobby.avif", label: { es: "Lobby de acceso", pt: "Lobby de entrada", en: "Entrance lobby" } },
+      { src: "assets/img/home-palace-tower/Vista%20panoramica.avif", label: { es: "Vista panorámica", pt: "Vista panorâmica", en: "Panoramic view" } }
     ];
+
     let hptIndex = 0;
+    let currentLang = 'es';
+
+    function renderThumbnails() {
+      const cardThumbs = document.getElementById('hpt-card-thumbs');
+      const modalThumbs = document.getElementById('m-thumbs');
+      cardThumbs.innerHTML = '';
+      modalThumbs.innerHTML = '';
+
+      hptPhotos.forEach((photo, idx) => {
+        const cThumb = document.createElement('img');
+        cThumb.src = photo.src;
+        cThumb.alt = photo.label[currentLang] || photo.label.es;
+        cThumb.className = `thumb-item ${idx === hptIndex ? 'active' : ''}`;
+        cThumb.onclick = () => {
+          hptIndex = idx;
+          updateHptGallery();
+        };
+        cardThumbs.appendChild(cThumb);
+
+        const mThumb = document.createElement('img');
+        mThumb.src = photo.src;
+        mThumb.alt = photo.label[currentLang] || photo.label.es;
+        mThumb.className = `modal-thumb ${idx === hptIndex ? 'active' : ''}`;
+        mThumb.onclick = () => {
+          hptIndex = idx;
+          updateHptGallery();
+        };
+        modalThumbs.appendChild(mThumb);
+      });
+    }
 
     function updateHptGallery() {
-      const imgEl = document.getElementById('hpt-img');
-      const counterEl = document.getElementById('hpt-counter');
-      if (imgEl && counterEl) {
-        imgEl.src = hptPhotos[hptIndex];
-        counterEl.textContent = `${hptIndex + 1} / ${hptPhotos.length}`;
+      const currentPhoto = hptPhotos[hptIndex];
+      const textCounter = `${hptIndex + 1} / ${hptPhotos.length}`;
+      const captionText = currentPhoto.label[currentLang] || currentPhoto.label.es;
+
+      const cardImg = document.getElementById('hpt-img');
+      const cardCounter = document.getElementById('hpt-counter');
+      if (cardImg && cardCounter) {
+        cardImg.src = currentPhoto.src;
+        cardCounter.textContent = textCounter;
       }
+
+      const modalImg = document.getElementById('m-img');
+      const modalCounter = document.getElementById('m-counter');
+      const modalCaption = document.getElementById('m-caption');
+      if (modalImg && modalCounter && modalCaption) {
+        modalImg.src = currentPhoto.src;
+        modalCounter.textContent = textCounter;
+        modalCaption.textContent = captionText;
+      }
+
+      document.querySelectorAll('#hpt-card-thumbs .thumb-item').forEach((el, i) => {
+        el.classList.toggle('active', i === hptIndex);
+      });
+      document.querySelectorAll('#m-thumbs .modal-thumb').forEach((el, i) => {
+        el.classList.toggle('active', i === hptIndex);
+      });
     }
 
     function prevHptPhoto() {
@@ -734,6 +1075,22 @@
     function nextHptPhoto() {
       hptIndex = (hptIndex + 1) % hptPhotos.length;
       updateHptGallery();
+    }
+
+    function openHptModal(startIdx = 0) {
+      hptIndex = startIdx;
+      updateHptGallery();
+      document.getElementById('hpt-modal').classList.add('open');
+    }
+
+    function closeHptModal() {
+      document.getElementById('hpt-modal').classList.remove('open');
+    }
+
+    function closeHptModalOnBackdrop(event) {
+      if (event.target.id === 'hpt-modal') {
+        closeHptModal();
+      }
     }
 
     const translations = {
@@ -768,6 +1125,7 @@
         c2F1: "1 dorm · 1 baño · 47,91 m² totales (balcón + cochera piso 3)",
         c2F2: "Amoblado completo + doble monitor 27\" y escritorio regulable",
         c2F3: "Renta conv. 6,4%–7,1% neto anual · Temp. 5,9% neto anual",
+        c2DetailBtn: "Ver ficha completa y 9 fotos",
         c2Btn: "Consultar por WhatsApp",
         c3Zone: "Gran Asunción • Terreno / Inversión",
         c3Title: "Terreno para Proyecto o Renta",
@@ -775,7 +1133,23 @@
         c3F1: "Buen acceso y entorno en crecimiento",
         c3F2: "Ideal para inversión a mediano plazo",
         c3F3: "Asesoramiento directo en la visita",
-        c3Btn: "Consultar por WhatsApp"
+        c3Btn: "Consultar por WhatsApp",
+        reqTag: "Búsqueda a Medida",
+        reqTitle: "¿Buscás otro monto, tipología o zona? Pedime opciones",
+        reqDesc: "Si estas opciones no se ajustan exactamente a lo que necesitás, decime qué buscás —presupuesto, cantidad de dormitorios, objetivo de renta o zona en Asunción y Gran Asunción— y te preparo alternativas alineadas a tu criterio.",
+        reqOpt1: "Pedir opciones para inversión y renta",
+        reqOpt2: "Consultar por otro presupuesto o tipología",
+        reqOpt3: "Solicitar opciones a medida por WhatsApp",
+        mZone: "Eje Corporativo • Asunción",
+        mTitle: "Home Palace Tower — Piso 5 + Cochera Piso 3",
+        mD1Title: "Unidad y Superficie",
+        mD1Text: "Av. San Martín y San Juan XXIII (a 100 m del Shopping del Sol). 47,91 m² totales (43,90 m² propios + 4,01 m² balcón), 1 dorm, 1 baño y cochera en Piso 3.",
+        mD2Title: "Equipamiento Listo",
+        mD2Text: "Amoblado completo, blanquería, cocina equipada y estación de trabajo con doble monitor de 27\" y escritorio regulable.",
+        mD3Title: "Referencia de Renta (ACM)",
+        mD3Text: "Inversión USD 125.000. Convencional (Gs. 5.000.000–5.500.000/mes, 11 meses): 6,4%–7,1% neto anual. Temporal (69% ocup.): 5,9% neto anual.",
+        mCloseBtn: "Volver al portafolio",
+        mWaBtn: "Consultar por WhatsApp"
       },
       pt: {
         headerSub: "SkyOne Real Estate Latam • Consultoria Imobiliária",
@@ -808,6 +1182,7 @@
         c2F1: "1 dorm · 1 banh · 47,91 m² totais (varanda + vaga 3º andar)",
         c2F2: "Mobiliado completo + monitor duplo 27\" e mesa regulável",
         c2F3: "Renda conv. 6,4%–7,1% líq./ano · Temp. 5,9% líq./ano",
+        c2DetailBtn: "Ver ficha completa e 9 fotos",
         c2Btn: "Consultar no WhatsApp",
         c3Zone: "Grande Assunção • Terreno / Investimento",
         c3Title: "Terreno para Projeto ou Renda",
@@ -815,7 +1190,23 @@
         c3F1: "Bom acesso e entorno em expansão",
         c3F2: "Indicado para investimento de médio prazo",
         c3F3: "Acompanhamento direto na visita",
-        c3Btn: "Consultar no WhatsApp"
+        c3Btn: "Consultar no WhatsApp",
+        reqTag: "Busca Sob Medida",
+        reqTitle: "Procura outro valor, tipologia ou região? Peça opções",
+        reqDesc: "Se estas opções não atendem exatamente ao que você precisa, me diga o que procura —orçamento, dormitórios, objetivo de renda ou região em Assunção e Grande Assunção— e separo alternativas alinhadas ao seu perfil.",
+        reqOpt1: "Pedir opções para investimento e renda",
+        reqOpt2: "Consultar por outro orçamento ou tipologia",
+        reqOpt3: "Solicitar opções sob medida no WhatsApp",
+        mZone: "Eixo Corporativo • Assunção",
+        mTitle: "Home Palace Tower — 5º Andar + Vaga 3º Andar",
+        mD1Title: "Unidade e Metragem",
+        mD1Text: "Av. San Martín e San Juan XXIII (a 100 m do Shopping del Sol). 47,91 m² totais (43,90 m² privativos + 4,01 m² varanda), 1 dorm, 1 banh e vaga no 3º andar.",
+        mD2Title: "Pronto para Operar",
+        mD2Text: "Mobiliado completo, enxoval, cozinha equipada e estação de trabalho com monitor duplo de 27\" e mesa regulável.",
+        mD3Title: "Referência de Renda (ACM)",
+        mD3Text: "Investimento USD 125.000. Convencional (Gs. 5.000.000–5.500.000/mês, 11 meses): 6,4%–7,1% líq./ano. Temporada (69% ocup.): 5,9% líq./ano.",
+        mCloseBtn: "Voltar ao portfólio",
+        mWaBtn: "Consultar no WhatsApp"
       },
       en: {
         headerSub: "SkyOne Real Estate Latam • Real Estate Advisory",
@@ -848,6 +1239,7 @@
         c2F1: "1 bed · 1 bath · 47.91 m² total (balcony + 3rd-floor parking)",
         c2F2: "Fully furnished + dual 27\" monitors & sit-stand desk",
         c2F3: "Conv. rent 6.4%–7.1% net/yr · Short-term 5.9% net/yr",
+        c2DetailBtn: "View full sheet & 9 photos",
         c2Btn: "Inquire on WhatsApp",
         c3Zone: "Greater Asunción • Land / Investment",
         c3Title: "Land Plot for Project or Yield",
@@ -855,11 +1247,28 @@
         c3F1: "Good access and growing surroundings",
         c3F2: "Suited for medium-term investment",
         c3F3: "Direct guidance during visits",
-        c3Btn: "Inquire on WhatsApp"
+        c3Btn: "Inquire on WhatsApp",
+        reqTag: "Tailored Search",
+        reqTitle: "Looking for another budget, layout, or area? Request options",
+        reqDesc: "If these listings do not match your exact needs, share what you are looking for —budget, bedroom count, rental goal, or area in Asunción and Greater Asunción— and I will curate options tailored to your criteria.",
+        reqOpt1: "Request rental & investment options",
+        reqOpt2: "Ask for another budget or property type",
+        reqOpt3: "Request tailored options on WhatsApp",
+        mZone: "Corporate Axis • Asunción",
+        mTitle: "Home Palace Tower — 5th Floor + 3rd-Floor Parking",
+        mD1Title: "Unit & Size",
+        mD1Text: "Av. San Martín & San Juan XXIII (100 m from Shopping del Sol). 47.91 m² total (43.90 m² interior + 4.01 m² balcony), 1 bed, 1 bath, 3rd-floor parking.",
+        mD2Title: "Turnkey Setup",
+        mD2Text: "Fully furnished, linens, equipped kitchen, and workstation with dual 27\" monitors and sit-stand desk.",
+        mD3Title: "Rental Benchmark (CMA)",
+        mD3Text: "Investment USD 125,000. Long-term (Gs. 5,000,000–5,500,000/mo, 11 mos): 6.4%–7.1% net/yr. Short-term (69% occ.): 5.9% net/yr.",
+        mCloseBtn: "Back to portfolio",
+        mWaBtn: "Inquire on WhatsApp"
       }
     };
 
     function setLang(lang) {
+      currentLang = lang;
       const t = translations[lang] || translations.es;
       document.documentElement.lang = lang;
 
@@ -901,6 +1310,7 @@
       document.getElementById('c2-f1').textContent = t.c2F1;
       document.getElementById('c2-f2').textContent = t.c2F2;
       document.getElementById('c2-f3').textContent = t.c2F3;
+      document.getElementById('c2-detail-btn').textContent = t.c2DetailBtn;
       document.getElementById('c2-btn').textContent = t.c2Btn;
 
       document.getElementById('c3-zone').textContent = t.c3Zone;
@@ -910,7 +1320,16 @@
       document.getElementById('c3-f2').textContent = t.c3F2;
       document.getElementById('c3-f3').textContent = t.c3F3;
       document.getElementById('c3-btn').textContent = t.c3Btn;
-    }
-  </script>
-</body>
-</html>
+
+      document.getElementById('req-tag').textContent = t.reqTag;
+      document.getElementById('req-title').textContent = t.reqTitle;
+      document.getElementById('req-desc').textContent = t.reqDesc;
+      document.getElementById('req-opt1').textContent = t.reqOpt1;
+      document.getElementById('req-opt2').textContent = t.reqOpt2;
+      document.getElementById('req-opt3').textContent = t.reqOpt3;
+
+      document.getElementById('m-zone').textContent = t.mZone;
+      document.getElementById('m-title').textContent = t.mTitle;
+      document.getElementById('m-d1-title').textContent = t.mD1Title;
+      document.getElementById('m-d1-text').textContent = t.mD1Text;
+      document.getElementById('m-d2-title').textContent = t.mD
