@@ -346,6 +346,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
+      align-items: stretch;
     }
 
     .card {
@@ -369,6 +370,68 @@
     .card p {
       color: var(--text-body);
       font-size: 0.94rem;
+    }
+
+    /* Galería dentro de la tarjeta del medio */
+    .prop-gallery {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .prop-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(6, 50, 107, 0.82);
+      color: var(--white);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .gallery-btn:hover {
+      background: var(--navy-deep);
+    }
+
+    .gallery-btn.prev {
+      left: 8px;
+    }
+
+    .gallery-btn.next {
+      right: 8px;
+    }
+
+    .gallery-counter {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(4, 34, 74, 0.85);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .prop-meta {
@@ -399,11 +462,11 @@
       list-style: none;
       margin-bottom: 22px;
       color: var(--text-body);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .prop-list li {
-      padding: 7px 0;
+      padding: 6px 0;
       border-bottom: 1px solid var(--border-soft);
     }
 
@@ -560,6 +623,7 @@
       </div>
 
       <div class="grid-3">
+        <!-- Tarjeta 1 -->
         <div class="card">
           <div>
             <div class="prop-meta" id="c1-zone">Asunción • Zona Estratégica</div>
@@ -574,20 +638,33 @@
           <a id="c1-btn" class="btn-outline" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20quiero%20recibir%20informaci%C3%B3n%20de%20esta%20propiedad." target="_blank" rel="noopener">Consultar por WhatsApp</a>
         </div>
 
+        <!-- Tarjeta 2 (Medio): Home Palace Tower -->
         <div class="card">
           <div>
-            <div class="prop-meta" id="c2-zone">Asunción • Desarrollo / Pozo</div>
-            <h3 id="c2-title">Proyecto con Proyección de Renta</h3>
-            <div class="prop-price" id="c2-price">Consultar disponibilidad</div>
+            <div class="prop-gallery">
+              <img
+                id="hpt-img"
+                src="assets/img/home-palace-tower/Vista%20edificio.avif"
+                alt="Home Palace Tower - Asunción"
+              />
+              <button type="button" class="gallery-btn prev" onclick="prevHptPhoto()" aria-label="Anterior">‹</button>
+              <button type="button" class="gallery-btn next" onclick="nextHptPhoto()" aria-label="Siguiente">›</button>
+              <span class="gallery-counter" id="hpt-counter">1 / 9</span>
+            </div>
+
+            <div class="prop-meta" id="c2-zone">Eje Corporativo • Asunción</div>
+            <h3 id="c2-title">Home Palace Tower (Piso 5 + Cochera)</h3>
+            <div class="prop-price" id="c2-price">USD 125.000</div>
             <ul class="prop-list">
-              <li id="c2-f1">Atractivo para renta o uso propio</li>
-              <li id="c2-f2">Espacio social con churrasqueira</li>
-              <li id="c2-f3">Información de cuotas y despesas</li>
+              <li id="c2-f1">1 dorm · 1 baño · 47,91 m² totales (balcón + cochera piso 3)</li>
+              <li id="c2-f2">Amoblado completo + doble monitor 27" y escritorio regulable</li>
+              <li id="c2-f3">Renta conv. 6,4%–7,1% neto anual · Temp. 5,9% neto anual</li>
             </ul>
           </div>
-          <a id="c2-btn" class="btn-outline" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20este%20desarrollo." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <a id="c2-btn" class="btn-outline" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20me%20interesa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Home%20Palace%20Tower%20(USD%20125.000)." target="_blank" rel="noopener">Consultar por WhatsApp</a>
         </div>
 
+        <!-- Tarjeta 3 -->
         <div class="card">
           <div>
             <div class="prop-meta" id="c3-zone">Gran Asunción • Terreno / Inversión</div>
@@ -627,6 +704,38 @@
   </footer>
 
   <script>
+    const hptPhotos = [
+      "assets/img/home-palace-tower/Vista%20edificio.avif",
+      "assets/img/home-palace-tower/Estar%20balcon.avif",
+      "assets/img/home-palace-tower/Living%20comedor.avif",
+      "assets/img/home-palace-tower/Cocina.avif",
+      "assets/img/home-palace-tower/Ba%C3%B1o.avif",
+      "assets/img/home-palace-tower/Piscina%20deck%20termico.avif",
+      "assets/img/home-palace-tower/Solarium%20Piscina.avif",
+      "assets/img/home-palace-tower/Lobby.avif",
+      "assets/img/home-palace-tower/Vista%20panoramica.avif"
+    ];
+    let hptIndex = 0;
+
+    function updateHptGallery() {
+      const imgEl = document.getElementById('hpt-img');
+      const counterEl = document.getElementById('hpt-counter');
+      if (imgEl && counterEl) {
+        imgEl.src = hptPhotos[hptIndex];
+        counterEl.textContent = `${hptIndex + 1} / ${hptPhotos.length}`;
+      }
+    }
+
+    function prevHptPhoto() {
+      hptIndex = (hptIndex - 1 + hptPhotos.length) % hptPhotos.length;
+      updateHptGallery();
+    }
+
+    function nextHptPhoto() {
+      hptIndex = (hptIndex + 1) % hptPhotos.length;
+      updateHptGallery();
+    }
+
     const translations = {
       es: {
         headerSub: "SkyOne Real Estate Latam • Asesoría Inmobiliaria",
@@ -653,12 +762,12 @@
         c1F2: "Áreas comunes y seguridad",
         c1F3: "Detalle transparente de despesas",
         c1Btn: "Consultar por WhatsApp",
-        c2Zone: "Asunción • Desarrollo / Pozo",
-        c2Title: "Proyecto con Proyección de Renta",
-        c2Price: "Consultar disponibilidad",
-        c2F1: "Atractivo para renta o uso propio",
-        c2F2: "Espacio social con churrasqueira",
-        c2F3: "Información de cuotas y despesas",
+        c2Zone: "Eje Corporativo • Asunción",
+        c2Title: "Home Palace Tower (Piso 5 + Cochera)",
+        c2Price: "USD 125.000",
+        c2F1: "1 dorm · 1 baño · 47,91 m² totales (balcón + cochera piso 3)",
+        c2F2: "Amoblado completo + doble monitor 27\" y escritorio regulable",
+        c2F3: "Renta conv. 6,4%–7,1% neto anual · Temp. 5,9% neto anual",
         c2Btn: "Consultar por WhatsApp",
         c3Zone: "Gran Asunción • Terreno / Inversión",
         c3Title: "Terreno para Proyecto o Renta",
@@ -693,12 +802,12 @@
         c1F2: "Áreas comuns e segurança",
         c1F3: "Detalhamento transparente de despesas",
         c1Btn: "Consultar no WhatsApp",
-        c2Zone: "Assunção • Empreendimento na Planta",
-        c2Title: "Projeto com Potencial de Locação",
-        c2Price: "Consultar disponibilidade",
-        c2F1: "Atrativo para locação ou moradia",
-        c2F2: "Espaço social com churrasqueira",
-        c2F3: "Informações de parcelas e despesas",
+        c2Zone: "Eixo Corporativo • Assunção",
+        c2Title: "Home Palace Tower (5º Andar + Vaga)",
+        c2Price: "USD 125.000",
+        c2F1: "1 dorm · 1 banh · 47,91 m² totais (varanda + vaga 3º andar)",
+        c2F2: "Mobiliado completo + monitor duplo 27\" e mesa regulável",
+        c2F3: "Renda conv. 6,4%–7,1% líq./ano · Temp. 5,9% líq./ano",
         c2Btn: "Consultar no WhatsApp",
         c3Zone: "Grande Assunção • Terreno / Investimento",
         c3Title: "Terreno para Projeto ou Renda",
@@ -733,12 +842,12 @@
         c1F2: "Shared amenities and security",
         c1F3: "Clear breakdown of monthly fees",
         c1Btn: "Inquire on WhatsApp",
-        c2Zone: "Asunción • Pre-Construction",
-        c2Title: "Development with Rental Potential",
-        c2Price: "Inquire for availability",
-        c2F1: "Suitable for rental or personal use",
-        c2F2: "Social area with grill",
-        c2F3: "Installment and fee details",
+        c2Zone: "Corporate Axis • Asunción",
+        c2Title: "Home Palace Tower (5th Floor + Parking)",
+        c2Price: "USD 125.000",
+        c2F1: "1 bed · 1 bath · 47.91 m² total (balcony + 3rd-floor parking)",
+        c2F2: "Fully furnished + dual 27\" monitors & sit-stand desk",
+        c2F3: "Conv. rent 6.4%–7.1% net/yr · Short-term 5.9% net/yr",
         c2Btn: "Inquire on WhatsApp",
         c3Zone: "Greater Asunción • Land / Investment",
         c3Title: "Land Plot for Project or Yield",
