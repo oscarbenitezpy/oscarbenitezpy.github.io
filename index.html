@@ -38,7 +38,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3 {
+    h1, h2, h3, h4 {
       font-family: 'Open Sans', sans-serif;
       color: var(--navy-primary);
     }
@@ -116,8 +116,6 @@
     .brand-sub {
       font-size: 0.72rem;
       color: var(--slate-dark);
-      text-transform: none;
-      letter-spacing: 0;
       font-weight: 700;
     }
 
@@ -168,12 +166,6 @@
       align-items: center;
     }
 
-    @media (max-width: 860px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .badge {
       display: inline-block;
       font-size: 0.76rem;
@@ -193,13 +185,6 @@
       line-height: 1.18;
       margin-bottom: 16px;
       color: var(--navy-deep);
-    }
-
-    .hero h1 span {
-      color: var(--navy-primary);
-      background: var(--bg-soft);
-      padding: 0 8px;
-      border-radius: 4px;
     }
 
     .hero p {
@@ -376,6 +361,7 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 6px 18px rgba(6, 50, 107, 0.04);
+      min-width: 0;
     }
 
     .card h3 {
@@ -410,8 +396,6 @@
       cursor: pointer;
     }
 
-    /* BOTONES TRIANGULARES DE LA GALERÍA */
-
     .gallery-btn {
       position: absolute;
       top: 50%;
@@ -420,7 +404,6 @@
       height: 50px;
       padding: 0;
       border: 0;
-      border-radius: 0;
       background: rgba(6, 50, 107, 0.92);
       cursor: pointer;
       z-index: 3;
@@ -438,14 +421,10 @@
       outline-offset: 3px;
     }
 
-    /* Triángulo que apunta hacia la izquierda */
-
     .gallery-btn.prev {
       left: 9px;
       clip-path: polygon(0 50%, 100% 0, 100% 100%);
     }
-
-    /* Triángulo que apunta hacia la derecha */
 
     .gallery-btn.next {
       right: 9px;
@@ -466,20 +445,21 @@
 
     .thumb-strip {
       display: grid;
-      grid-template-columns: repeat(9, 1fr);
+      grid-template-columns: repeat(9, minmax(0, 1fr));
       gap: 4px;
       margin-bottom: 14px;
     }
 
     .thumb-item {
       width: 100%;
-      height: 28px;
+      height: 34px;
       object-fit: cover;
       border-radius: 4px;
       border: 2px solid transparent;
       cursor: pointer;
       opacity: 0.7;
       transition: all 0.15s ease;
+      min-width: 0;
     }
 
     .thumb-item:hover,
@@ -524,10 +504,74 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
+    /* NUEVA INFORMACIÓN DETALLADA VISIBLE EN LA TARJETA */
+
+    .listing-details {
+      margin: 20px 0 18px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 18px;
+    }
+
+    .listing-details-heading {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      margin-bottom: 12px;
+    }
+
+    .listing-detail {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .listing-detail:last-of-type {
+      border-bottom: none;
+    }
+
+    .listing-detail h4 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.035em;
+      margin-bottom: 5px;
+    }
+
+    .listing-detail p {
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    .listing-detail strong {
+      color: var(--navy-deep);
+    }
+
+    .rental-highlight {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--navy-primary);
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .rental-highlight p + p {
+      margin-top: 8px;
+    }
+
+    .estimate-note {
+      color: var(--slate-muted) !important;
+      font-size: 0.75rem !important;
+      font-style: italic;
+      margin-top: 10px;
+    }
+
     .card-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-top: auto;
     }
 
     .btn-outline {
@@ -542,13 +586,15 @@
       font-size: 0.85rem;
       font-weight: 700;
       transition: background-color 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-outline:hover {
       background-color: var(--navy-deep);
     }
 
-    /* BLOQUE DE BÚSQUEDA PERSONALIZADA */
+    /* BÚSQUEDA PERSONALIZADA */
 
     .custom-search-box {
       background: var(--white);
@@ -561,13 +607,6 @@
       grid-template-columns: 1.25fr 0.75fr;
       gap: 28px;
       align-items: center;
-    }
-
-    @media (max-width: 860px) {
-      .custom-search-box {
-        grid-template-columns: 1fr;
-        padding: 24px;
-      }
     }
 
     .custom-search-box h3 {
@@ -655,12 +694,6 @@
       margin-bottom: 10px;
     }
 
-    @media (max-width: 600px) {
-      .modal-main-img-wrap {
-        height: 220px;
-      }
-    }
-
     .modal-main-img-wrap img {
       width: 100%;
       height: 100%;
@@ -681,12 +714,6 @@
       grid-template-columns: repeat(9, 1fr);
       gap: 6px;
       margin-bottom: 20px;
-    }
-
-    @media (max-width: 600px) {
-      .modal-thumbs {
-        grid-template-columns: repeat(5, 1fr);
-      }
     }
 
     .modal-thumb {
@@ -770,6 +797,95 @@
       color: var(--white);
       font-weight: 700;
       text-decoration: underline;
+    }
+
+    /* ADAPTACIÓN A TABLETS Y MÓVILES */
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .custom-search-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-wrap {
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .brand-group {
+        gap: 9px;
+      }
+
+      .brand-sub {
+        max-width: 235px;
+        line-height: 1.35;
+      }
+
+      .hero {
+        padding: 38px 0 42px;
+      }
+
+      section {
+        padding: 46px 0;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .prop-gallery {
+        height: 210px;
+      }
+
+      .thumb-strip {
+        gap: 3px;
+      }
+
+      .thumb-item {
+        height: 30px;
+      }
+
+      .modal-backdrop {
+        padding: 10px;
+        align-items: flex-start;
+      }
+
+      .modal-box {
+        padding: 16px;
+        margin: 10px 0;
+        max-height: none;
+      }
+
+      .modal-main-img-wrap {
+        height: 220px;
+      }
+
+      .modal-thumbs {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .modal-thumb {
+        height: 48px;
+      }
+
+      .modal-details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -956,6 +1072,53 @@
               <li id="c2-f2">Amoblado completo + doble monitor 27 pulgadas y escritorio regulable</li>
               <li id="c2-f3">Renta conv. 6,4%–7,1% neto anual · Temp. 5,9% neto anual</li>
             </ul>
+
+            <!-- INFORMACIÓN COMPLETA VISIBLE SIN ABRIR EL MODAL -->
+
+            <div class="listing-details">
+              <h4 class="listing-details-heading" id="c2-details-heading">
+                Información detallada de la propiedad
+              </h4>
+
+              <div class="listing-detail">
+                <h4 id="c2-address-title">Ubicación</h4>
+                <p id="c2-address-text">
+                  Av. San Martín y San Juan XXIII, en el Eje Corporativo de Asunción, a aproximadamente 100 metros del Shopping del Sol.
+                </p>
+              </div>
+
+              <div class="listing-detail">
+                <h4 id="c2-unit-title">Características y superficie</h4>
+                <p id="c2-unit-text">
+                  Departamento en el piso 5. Superficie total de 47,91 m²: 43,90 m² propios y 4,01 m² de balcón. Cuenta con 1 dormitorio, 1 baño y cochera ubicada en el piso 3.
+                </p>
+              </div>
+
+              <div class="listing-detail">
+                <h4 id="c2-equipment-title">Equipamiento incluido</h4>
+                <p id="c2-equipment-text">
+                  Se entrega amoblado y equipado, con blanquería, cocina equipada y estación de trabajo con doble monitor de 27 pulgadas y escritorio regulable.
+                </p>
+              </div>
+
+              <div class="listing-detail">
+                <h4 id="c2-rental-title">Alternativas de renta estimada</h4>
+
+                <div class="rental-highlight">
+                  <p id="c2-conventional">
+                    <strong>Renta convencional:</strong> referencia de Gs. 5.000.000 a 5.500.000 mensuales, considerando 11 meses de alquiler. Rendimiento neto anual estimado: 6,4%–7,1%.
+                  </p>
+
+                  <p id="c2-temporary">
+                    <strong>Renta temporal:</strong> escenario de referencia con 69% de ocupación estimada. Rendimiento neto anual estimado: 5,9%.
+                  </p>
+                </div>
+
+                <p class="estimate-note" id="c2-estimate-note">
+                  Los rendimientos son estimaciones de referencia basadas en un análisis comparativo de mercado (ACM). No constituyen rentabilidad garantizada y deben validarse según gastos, ocupación, condiciones de operación y situación del mercado.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div class="card-actions">
@@ -1063,7 +1226,7 @@
     id="hpt-modal"
     onclick="closeHptModalOnBackdrop(event)"
   >
-    <div class="modal-box">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
 
       <div class="modal-header">
         <div>
@@ -1080,8 +1243,6 @@
           &times;
         </button>
       </div>
-
-      <!-- IMAGEN PRINCIPAL DE LA GALERÍA -->
 
       <div class="modal-main-img-wrap" id="m-gallery-wrap">
         <img
@@ -1113,7 +1274,7 @@
 
       <div class="modal-thumbs" id="m-thumbs"></div>
 
-      <!-- INFORMACIÓN DE HOME PALACE TOWER -->
+      <!-- INFORMACIÓN COMPLETA -->
 
       <div class="modal-details-grid" id="m-details-grid">
 
@@ -1139,8 +1300,6 @@
         </div>
 
       </div>
-
-      <!-- MENSAJE PARA LAS TARJETAS QUE AÚN NO TIENEN PROPIEDADES -->
 
       <div class="detail-box" id="m-placeholder-message" style="display:none; margin-bottom:20px;">
         <h4 id="m-placeholder-title">Ficha en preparación</h4>
@@ -1291,16 +1450,18 @@
       const cardThumbs = document.getElementById('hpt-card-thumbs');
       const modalThumbs = document.getElementById('m-thumbs');
 
+      if (!cardThumbs || !modalThumbs) return;
+
       cardThumbs.innerHTML = '';
       modalThumbs.innerHTML = '';
 
       hptPhotos.forEach((photo, idx) => {
-
         const cThumb = document.createElement('img');
 
         cThumb.src = photo.src;
         cThumb.alt = photo.label[currentLang] || photo.label.es;
         cThumb.className = `thumb-item ${idx === hptIndex ? 'active' : ''}`;
+        cThumb.loading = 'lazy';
 
         cThumb.onclick = () => {
           hptIndex = idx;
@@ -1314,6 +1475,7 @@
         mThumb.src = photo.src;
         mThumb.alt = photo.label[currentLang] || photo.label.es;
         mThumb.className = `modal-thumb ${idx === hptIndex ? 'active' : ''}`;
+        mThumb.loading = 'lazy';
 
         mThumb.onclick = () => {
           hptIndex = idx;
@@ -1328,6 +1490,7 @@
 
     function updateHptGallery() {
       const currentPhoto = hptPhotos[hptIndex];
+      if (!currentPhoto) return;
 
       const textCounter = `${hptIndex + 1} / ${hptPhotos.length}`;
       const captionText = currentPhoto.label[currentLang] || currentPhoto.label.es;
@@ -1335,8 +1498,12 @@
       const cardImg = document.getElementById('hpt-img');
       const cardCounter = document.getElementById('hpt-counter');
 
-      if (cardImg && cardCounter) {
+      if (cardImg) {
         cardImg.src = currentPhoto.src;
+        cardImg.alt = `Home Palace Tower - ${captionText}`;
+      }
+
+      if (cardCounter) {
         cardCounter.textContent = textCounter;
       }
 
@@ -1344,9 +1511,16 @@
       const modalCounter = document.getElementById('m-counter');
       const modalCaption = document.getElementById('m-caption');
 
-      if (modalImg && modalCounter && modalCaption) {
+      if (modalImg) {
         modalImg.src = currentPhoto.src;
+        modalImg.alt = `Home Palace Tower - ${captionText}`;
+      }
+
+      if (modalCounter) {
         modalCounter.textContent = textCounter;
+      }
+
+      if (modalCaption) {
         modalCaption.textContent = captionText;
       }
 
@@ -1396,12 +1570,13 @@
       document.getElementById('m-wa-btn').style.display = 'none';
 
       document.getElementById('hpt-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     /* ABRIR FICHA DE HOME PALACE TOWER */
 
     function openHptModal(startIdx = 0) {
-      hptIndex = startIdx;
+      hptIndex = Math.max(0, Math.min(startIdx, hptPhotos.length - 1));
 
       const t = translations[currentLang] || translations.es;
 
@@ -1419,12 +1594,14 @@
       updateHptGallery();
 
       document.getElementById('hpt-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     /* CERRAR FICHA */
 
     function closeHptModal() {
       document.getElementById('hpt-modal').classList.remove('open');
+      document.body.style.overflow = '';
     }
 
     function closeHptModalOnBackdrop(event) {
@@ -1474,6 +1651,19 @@
         c2F2: "Amoblado completo + doble monitor 27 pulgadas y escritorio regulable",
         c2F3: "Renta conv. 6,4%–7,1% neto anual · Temp. 5,9% neto anual",
         c2DetailBtn: "Ver ficha completa y 9 fotos",
+
+        c2DetailsHeading: "Información detallada de la propiedad",
+        c2AddressTitle: "Ubicación",
+        c2AddressText: "Av. San Martín y San Juan XXIII, en el Eje Corporativo de Asunción, a aproximadamente 100 metros del Shopping del Sol.",
+        c2UnitTitle: "Características y superficie",
+        c2UnitText: "Departamento en el piso 5. Superficie total de 47,91 m²: 43,90 m² propios y 4,01 m² de balcón. Cuenta con 1 dormitorio, 1 baño y cochera ubicada en el piso 3.",
+        c2EquipmentTitle: "Equipamiento incluido",
+        c2EquipmentText: "Se entrega amoblado y equipado, con blanquería, cocina equipada y estación de trabajo con doble monitor de 27 pulgadas y escritorio regulable.",
+        c2RentalTitle: "Alternativas de renta estimada",
+        c2Conventional: "Renta convencional: referencia de Gs. 5.000.000 a 5.500.000 mensuales, considerando 11 meses de alquiler. Rendimiento neto anual estimado: 6,4%–7,1%.",
+        c2Temporary: "Renta temporal: escenario de referencia con 69% de ocupación estimada. Rendimiento neto anual estimado: 5,9%.",
+        c2EstimateNote: "Los rendimientos son estimaciones de referencia basadas en un análisis comparativo de mercado (ACM). No constituyen rentabilidad garantizada y deben validarse según gastos, ocupación, condiciones de operación y situación del mercado.",
+
         c2Btn: "Consultar por WhatsApp",
 
         c3Zone: "Próxima incorporación",
@@ -1546,6 +1736,19 @@
         c2F2: "Mobiliado completo + monitor duplo 27 polegadas e mesa regulável",
         c2F3: "Renda conv. 6,4%–7,1% líq./ano · Temp. 5,9% líq./ano",
         c2DetailBtn: "Ver ficha completa e 9 fotos",
+
+        c2DetailsHeading: "Informações detalhadas do imóvel",
+        c2AddressTitle: "Localização",
+        c2AddressText: "Av. San Martín e San Juan XXIII, no Eixo Corporativo de Assunção, a aproximadamente 100 metros do Shopping del Sol.",
+        c2UnitTitle: "Características e metragem",
+        c2UnitText: "Apartamento no 5º andar. Área total de 47,91 m²: 43,90 m² privativos e 4,01 m² de varanda. Possui 1 dormitório, 1 banheiro e vaga de garagem no 3º andar.",
+        c2EquipmentTitle: "Equipamentos incluídos",
+        c2EquipmentText: "Entregue totalmente mobiliado e equipado, com enxoval, cozinha equipada e estação de trabalho com monitor duplo de 27 polegadas e mesa regulável.",
+        c2RentalTitle: "Alternativas de renda estimada",
+        c2Conventional: "Locação convencional: referência de Gs. 5.000.000 a 5.500.000 mensais, considerando 11 meses de aluguel. Rentabilidade líquida anual estimada: 6,4%–7,1%.",
+        c2Temporary: "Locação por temporada: cenário de referência com 69% de ocupação estimada. Rentabilidade líquida anual estimada: 5,9%.",
+        c2EstimateNote: "As rentabilidades são estimativas de referência baseadas em análise comparativa de mercado (ACM). Não constituem retorno garantido e devem ser validadas conforme despesas, ocupação, condições operacionais e situação do mercado.",
+
         c2Btn: "Consultar no WhatsApp",
 
         c3Zone: "Em breve",
@@ -1613,11 +1816,24 @@
 
         c2Zone: "Corporate Axis • Asunción",
         c2Title: "Home Palace Tower (5th Floor + Parking)",
-        c2Price: "USD 125.000",
+        c2Price: "USD 125,000",
         c2F1: "1 bed · 1 bath · 47.91 m² total (balcony + 3rd-floor parking)",
         c2F2: "Fully furnished + dual 27 inch monitors & sit-stand desk",
         c2F3: "Conv. rent 6.4%–7.1% net/yr · Short-term 5.9% net/yr",
         c2DetailBtn: "View full sheet & 9 photos",
+
+        c2DetailsHeading: "Detailed property information",
+        c2AddressTitle: "Location",
+        c2AddressText: "Av. San Martín and San Juan XXIII, in Asunción's Corporate Axis, approximately 100 meters from Shopping del Sol.",
+        c2UnitTitle: "Features and area",
+        c2UnitText: "Apartment on the 5th floor. Total area of 47.91 m²: 43.90 m² of private area and a 4.01 m² balcony. Includes 1 bedroom, 1 bathroom and parking on the 3rd floor.",
+        c2EquipmentTitle: "Included furnishings and equipment",
+        c2EquipmentText: "Delivered fully furnished and equipped, with linens, equipped kitchen and workstation featuring dual 27-inch monitors and an adjustable desk.",
+        c2RentalTitle: "Estimated rental alternatives",
+        c2Conventional: "Long-term rental: reference of Gs. 5,000,000 to 5,500,000 per month, assuming 11 rental months. Estimated net annual yield: 6.4%–7.1%.",
+        c2Temporary: "Short-term rental: reference scenario based on an estimated 69% occupancy rate. Estimated net annual yield: 5.9%.",
+        c2EstimateNote: "Yields are reference estimates based on a comparative market analysis (CMA). They are not guaranteed returns and should be validated against expenses, occupancy, operating conditions and market conditions.",
+
         c2Btn: "Inquire on WhatsApp",
 
         c3Zone: "Coming soon",
@@ -1657,20 +1873,20 @@
     /* CAMBIO DE IDIOMA */
 
     function setLang(lang) {
-      currentLang = lang;
+      currentLang = translations[lang] ? lang : 'es';
 
-      const t = translations[lang] || translations.es;
+      const t = translations[currentLang];
 
-      document.documentElement.lang = lang;
+      document.documentElement.lang = currentLang;
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
       });
 
       document.getElementById('header-sub').textContent = t.headerSub;
       document.getElementById('header-support').textContent = t.headerSupport;
       document.getElementById('hero-badge').textContent = t.badge;
-      document.getElementById('hero-title').innerHTML = t.heroTitle;
+      document.getElementById('hero-title').textContent = t.heroTitle;
       document.getElementById('hero-desc').textContent = t.heroDesc;
       document.getElementById('hero-cta').textContent = t.heroCta;
       document.getElementById('hero-secondary').textContent = t.heroSecondary;
@@ -1704,6 +1920,19 @@
       document.getElementById('c2-f2').textContent = t.c2F2;
       document.getElementById('c2-f3').textContent = t.c2F3;
       document.getElementById('c2-detail-btn').textContent = t.c2DetailBtn;
+
+      document.getElementById('c2-details-heading').textContent = t.c2DetailsHeading;
+      document.getElementById('c2-address-title').textContent = t.c2AddressTitle;
+      document.getElementById('c2-address-text').textContent = t.c2AddressText;
+      document.getElementById('c2-unit-title').textContent = t.c2UnitTitle;
+      document.getElementById('c2-unit-text').textContent = t.c2UnitText;
+      document.getElementById('c2-equipment-title').textContent = t.c2EquipmentTitle;
+      document.getElementById('c2-equipment-text').textContent = t.c2EquipmentText;
+      document.getElementById('c2-rental-title').textContent = t.c2RentalTitle;
+      document.getElementById('c2-conventional').textContent = t.c2Conventional;
+      document.getElementById('c2-temporary').textContent = t.c2Temporary;
+      document.getElementById('c2-estimate-note').textContent = t.c2EstimateNote;
+
       document.getElementById('c2-btn').textContent = t.c2Btn;
 
       document.getElementById('c3-zone').textContent = t.c3Zone;
@@ -1732,6 +1961,7 @@
       document.getElementById('m-close-btn').textContent = t.mCloseBtn;
       document.getElementById('m-wa-btn').textContent = t.mWaBtn;
 
+      renderThumbnails();
       updateHptGallery();
     }
 
