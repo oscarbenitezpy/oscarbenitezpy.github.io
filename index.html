@@ -29,7 +29,12 @@
     "worksFor": {
       "@type": "Organization",
       "name": "SkyOne Real Estate Latam"
-    }
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/oscar-benitez-skyone/",
+      "https://www.instagram.com/oscarbenitezskyone/",
+      "https://www.facebook.com/profile.php?id=100092518086516"
+    ]
   }
   </script>
 
@@ -221,13 +226,6 @@
       color: var(--navy-deep);
     }
 
-    .hero h1 span {
-      color: var(--navy-primary);
-      background: var(--bg-soft);
-      padding: 0 8px;
-      border-radius: 4px;
-    }
-
     .hero p {
       font-size: 1.02rem;
       color: var(--text-body);
@@ -354,6 +352,76 @@
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--navy-deep);
+    }
+
+    /* Botones solo-ícono de redes sociales */
+    .social-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .portrait-card .social-icon-btn {
+      background: var(--bg-page);
+      color: var(--navy-primary);
+      border: 1px solid var(--border-soft);
+    }
+
+    .portrait-card .social-icon-btn.is-primary {
+      background: var(--navy-primary);
+      color: var(--white);
+      border-color: var(--navy-primary);
+    }
+
+    .portrait-card .social-icon-btn:hover {
+      transform: translateY(-2px);
+      background: var(--navy-deep);
+      color: var(--white);
+      border-color: var(--navy-deep);
+    }
+
+    footer .social-row {
+      margin-top: 0;
+    }
+
+    footer .social-icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      text-decoration: none;
+    }
+
+    footer .social-icon-btn.is-primary {
+      background: var(--white);
+      color: var(--navy-primary);
+      border-color: var(--white);
+    }
+
+    footer .social-icon-btn:hover {
+      transform: translateY(-2px);
+      background: var(--white);
+      color: var(--navy-deep);
+      border-color: var(--white);
     }
 
     /* Sections */
@@ -532,7 +600,7 @@
     }
 
     .prop-list li {
-      padding: 6px 0;
+      padding: 7px 0;
       border-bottom: 1px solid var(--border-soft);
     }
 
@@ -553,6 +621,8 @@
       font-family: 'Open Sans', sans-serif;
       font-size: 0.85rem;
       font-weight: 700;
+      border: none;
+      cursor: pointer;
       transition: background-color 0.2s ease;
     }
 
@@ -765,6 +835,13 @@
       flex-wrap: wrap;
     }
 
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
     .footer-logo-wrap {
       background: var(--logo-dark-bg);
       padding: 5px 10px;
@@ -775,7 +852,7 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .footer-flex a {
+    .footer-flex .footer-contact-link {
       color: var(--white);
       font-weight: 700;
       text-decoration: underline;
@@ -837,7 +914,7 @@
         <p id="hero-desc">Acompaño a inversores paraguayos e internacionales en la identificación y evaluación de oportunidades inmobiliarias en Paraguay. Accedé a propiedades, desarrollos inmobiliarios y alternativas de inversión con asesoramiento personalizado y respaldo de SkyOne Real Estate.</p>
 
         <div class="hero-actions">
-          <a id="hero-cta" class="btn-primary" href="https://wa.me/595981754632" target="_blank" rel="noopener">
+          <a id="hero-cta" class="btn-primary" href="https://wa.me/595981754632" target="_blank" rel="noopener noreferrer">
             Conversemos sobre tu próxima inversión
           </a>
           <a id="hero-secondary" class="btn-secondary" href="#portafolio">
@@ -859,6 +936,47 @@
         <div class="portrait-name">Oscar Benítez</div>
         <div class="portrait-role" id="portrait-role">Especialista en inversiones inmobiliarias</div>
         <div class="portrait-phone">+595 981 754 632</div>
+
+        <div class="social-row" aria-label="Redes sociales de Oscar Benítez">
+          <a
+            class="social-icon-btn is-primary"
+            href="https://www.linkedin.com/in/oscar-benitez-skyone/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 18.34V10.67H5.79V18.34H8.34M7.06 9.62A1.48 1.48 0 1 0 7.08 6.66A1.48 1.48 0 0 0 7.06 9.62M18.21 18.34V14.1C18.21 11.83 17 10.77 15.38 10.77C14.08 10.77 13.5 11.49 13.18 11.99V10.67H10.63C10.66 11.38 10.63 18.34 10.63 18.34H13.18V14.06C13.18 13.83 13.2 13.6 13.27 13.43C13.45 12.98 13.86 12.52 14.56 12.52C15.46 12.52 15.66 13.2 15.66 14.2V18.34H18.21Z" />
+            </svg>
+          </a>
+
+          <a
+            class="social-icon-btn"
+            href="https://www.instagram.com/oscarbenitezskyone/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z" />
+            </svg>
+          </a>
+
+          <a
+            class="social-icon-btn"
+            href="https://www.facebook.com/profile.php?id=100092518086516"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            title="Facebook"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.646 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -902,13 +1020,13 @@
         <div class="card">
           <div>
             <div class="prop-meta" id="c1-zone">Próxima incorporación</div>
-            <h3 id="c1-title">Oportunidad inmobiliaria</h3>
-            <div class="prop-price" id="c1-price">Ficha en preparación</div>
+            <h3 id="c1-title">Curaduría en curso</h3>
+            <div class="prop-price" id="c1-price">Próximamente</div>
 
             <ul class="prop-list">
-              <li id="c1-f1">La propiedad será publicada próximamente.</li>
-              <li id="c1-f2">Se incluirán ubicación y características.</li>
-              <li id="c1-f3">La ficha tendrá información para evaluar.</li>
+              <li id="c1-f1">Selección bajo análisis de ubicación, ticket y proyección.</li>
+              <li id="c1-f2">Evaluación de renta estimada y estructura de costos.</li>
+              <li id="c1-f3">Habilitación de ficha técnica al completar verificación.</li>
             </ul>
           </div>
 
@@ -949,7 +1067,7 @@
               Ver ficha completa y 9 fotos
             </button>
 
-            <a id="c2-btn" class="btn-outline" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20me%20interesa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Home%20Palace%20Tower%20(USD%20125.000)." target="_blank" rel="noopener">
+            <a id="c2-btn" class="btn-outline" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20me%20interesa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Home%20Palace%20Tower%20(USD%20125.000)." target="_blank" rel="noopener noreferrer">
               Consultar por WhatsApp
             </a>
           </div>
@@ -959,13 +1077,13 @@
         <div class="card">
           <div>
             <div class="prop-meta" id="c3-zone">Próxima incorporación</div>
-            <h3 id="c3-title">Oportunidad inmobiliaria</h3>
-            <div class="prop-price" id="c3-price">Ficha en preparación</div>
+            <h3 id="c3-title">Curaduría en curso</h3>
+            <div class="prop-price" id="c3-price">Próximamente</div>
 
             <ul class="prop-list">
-              <li id="c3-f1">La propiedad será publicada próximamente.</li>
-              <li id="c3-f2">Se incluirán ubicación y características.</li>
-              <li id="c3-f3">La ficha tendrá información para evaluar.</li>
+              <li id="c3-f1">Selección bajo análisis de ubicación, ticket y proyección.</li>
+              <li id="c3-f2">Evaluación de renta estimada y estructura de costos.</li>
+              <li id="c3-f3">Habilitación de ficha técnica al completar verificación.</li>
             </ul>
           </div>
 
@@ -977,598 +1095,4 @@
       <!-- Bloque para pedir otras opciones a medida -->
       <div class="custom-search-box" style="margin-top: 36px;">
         <div>
-          <span class="section-tag" id="req-tag">Búsqueda a Medida</span>
-          <h3 id="req-title">¿Buscás otro monto, tipología o zona? Pedime opciones</h3>
-          <p id="req-desc">Si estas opciones no se ajustan exactamente a lo que necesitás, decime qué buscás —presupuesto, cantidad de dormitorios, objetivo de renta o zona en Asunción y Gran Asunción— y te preparo alternativas alineadas a tu criterio.</p>
-        </div>
-
-        <div class="quick-options-list">
-          <a id="req-opt1" class="btn-secondary" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20quiero%20pedir%20opciones%20de%20inversi%C3%B3n%20para%20renta%20en%20Asunci%C3%B3n%20o%20Gran%20Asunci%C3%B3n." target="_blank" rel="noopener">
-            Pedir opciones para inversión y renta
-          </a>
-
-          <a id="req-opt2" class="btn-secondary" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20estoy%20buscando%20otras%20unidades%20o%20proyectos%20con%20un%20presupuesto%20distinto." target="_blank" rel="noopener">
-            Consultar por otro presupuesto o tipología
-          </a>
-
-          <a id="req-opt3" class="btn-primary" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20quiero%20recibir%20otras%20opciones%20disponibles%20a%20medida." target="_blank" rel="noopener">
-            Solicitar opciones a medida por WhatsApp
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Modal de Ficha Completa y Galería -->
-  <div class="modal-backdrop" id="hpt-modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true" onclick="closeHptModalOnBackdrop(event)">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <span class="prop-meta" id="m-zone">Eje Corporativo • Asunción</span>
-          <h3 id="m-title">Home Palace Tower — Piso 5 + Cochera Piso 3</h3>
-        </div>
-
-        <button type="button" class="modal-close" onclick="closeHptModal()" aria-label="Cerrar">&times;</button>
-      </div>
-
-      <div class="modal-main-img-wrap" id="m-gallery-wrap">
-        <img id="m-img" src="assets/img/home-palace-tower/Vista%20edificio.jpg" alt="Home Palace Tower" />
-        <button type="button" class="gallery-btn prev" onclick="prevHptPhoto()" aria-label="Anterior">&#8249;</button>
-        <button type="button" class="gallery-btn next" onclick="nextHptPhoto()" aria-label="Siguiente">&#8250;</button>
-        <span class="gallery-counter" id="m-counter">1 / 9</span>
-      </div>
-
-      <div class="modal-caption" id="m-caption">Vista del edificio</div>
-      <div class="modal-thumbs" id="m-thumbs"></div>
-
-      <div class="modal-details-grid" id="m-details-grid">
-        <div class="detail-box">
-          <h4 id="m-d1-title">Unidad y Superficie</h4>
-          <p id="m-d1-text">Av. San Martín y San Juan XXIII (a 100 m del Shopping del Sol). 47,91 m² totales (43,90 m² propios + 4,01 m² balcón), 1 dorm, 1 baño y cochera en Piso 3.</p>
-        </div>
-
-        <div class="detail-box">
-          <h4 id="m-d2-title">Equipamiento Listo</h4>
-          <p id="m-d2-text">Amoblado completo, blanquería, cocina equipada y estación de trabajo con doble monitor de 27 pulgadas y escritorio regulable.</p>
-        </div>
-
-        <div class="detail-box">
-          <h4 id="m-d3-title">Referencia de Renta (ACM)</h4>
-          <p id="m-d3-text">Inversión USD 125.000. Convencional (Gs. 5.000.000–5.500.000/mes, 11 meses): 6,4%–7,1% neto anual. Temporal (69% ocup.): 5,9% neto anual.</p>
-        </div>
-      </div>
-
-      <div class="detail-box" id="m-placeholder-message" style="display:none; margin-bottom:20px;">
-        <h4 id="m-placeholder-title">Ficha en preparación</h4>
-        <p id="m-placeholder-text">Esta oportunidad todavía no fue incorporada al portafolio. Cuando se seleccione la propiedad, publicaremos aquí su ubicación, precio, superficies, características, fotografías y condiciones disponibles.</p>
-      </div>
-
-      <div class="hero-actions" style="justify-content: flex-end;">
-        <button type="button" class="btn-secondary" id="m-close-btn" onclick="closeHptModal()">Volver al portafolio</button>
-        <a class="btn-primary" id="m-wa-btn" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20vi%20la%20ficha%20de%20Home%20Palace%20Tower%20(USD%20125.000)%20y%20quiero%20m%C3%A1s%20detalles." target="_blank" rel="noopener">Consultar por WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="container footer-flex">
-      <div class="footer-brand-box">
-        <div class="footer-logo-wrap">
-          <img
-            class="logo-img"
-            src="logo-skyone.png"
-            alt="SkyOne Real Estate Latam"
-            onerror="this.style.display='none';"
-          />
-        </div>
-
-        <div>
-          <strong>Oscar Benítez</strong> — SkyOne Real Estate Latam • Asunción, Paraguay
-        </div>
-      </div>
-
-      <div>
-        Tel / WhatsApp: <a href="https://wa.me/595981754632" target="_blank" rel="noopener">+595 981 754 632</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const hptPhotos = [
-      { src: "assets/img/home-palace-tower/Vista%20edificio.jpg", label: { es: "Vista del edificio", pt: "Vista do edifício", en: "Building view" } },
-      { src: "assets/img/home-palace-tower/Lobby.avif", label: { es: "Lobby de acceso", pt: "Lobby de entrada", en: "Entrance lobby" } },
-      { src: "assets/img/home-palace-tower/Living%20comedor.avif", label: { es: "Living y comedor", pt: "Sala de estar e jantar", en: "Living & dining room" } },
-      { src: "assets/img/home-palace-tower/Estar%20balcon.avif", label: { es: "Estar y balcón", pt: "Estar e varanda", en: "Living & balcony" } },
-      { src: "assets/img/home-palace-tower/Cocina.avif", label: { es: "Cocina equipada", pt: "Cozinha equipada", en: "Equipped kitchen" } },
-      { src: "assets/img/home-palace-tower/Ba%C3%B1o.avif", label: { es: "Baño", pt: "Banheiro", en: "Bathroom" } },
-      { src: "assets/img/home-palace-tower/Piscina%20deck%20termico.avif", label: { es: "Piscina y deck térmico", pt: "Piscina e deck térmico", en: "Pool & thermal deck" } },
-      { src: "assets/img/home-palace-tower/Solarium%20Piscina.avif", label: { es: "Solárium y piscina", pt: "Solário e piscina", en: "Solarium & pool" } },
-      { src: "assets/img/home-palace-tower/Vista%20panoramica.avif", label: { es: "Vista panorámica", pt: "Vista panorâmica", en: "Panoramic view" } }
-    ];
-
-    let hptIndex = 0;
-    let currentLang = 'es';
-    let modalType = 'closed';
-    let placeholderCardNumber = 1;
-
-    function renderThumbnails() {
-      const cardThumbs = document.getElementById('hpt-card-thumbs');
-      const modalThumbs = document.getElementById('m-thumbs');
-
-      cardThumbs.innerHTML = '';
-      modalThumbs.innerHTML = '';
-
-      hptPhotos.forEach((photo, idx) => {
-        const cThumb = document.createElement('img');
-
-        cThumb.src = photo.src;
-        cThumb.alt = photo.label[currentLang] || photo.label.es;
-        cThumb.className = `thumb-item ${idx === hptIndex ? 'active' : ''}`;
-
-        cThumb.onclick = () => {
-          hptIndex = idx;
-          updateHptGallery();
-        };
-
-        cardThumbs.appendChild(cThumb);
-
-        const mThumb = document.createElement('img');
-
-        mThumb.src = photo.src;
-        mThumb.alt = photo.label[currentLang] || photo.label.es;
-        mThumb.className = `modal-thumb ${idx === hptIndex ? 'active' : ''}`;
-
-        mThumb.onclick = () => {
-          hptIndex = idx;
-          updateHptGallery();
-        };
-
-        modalThumbs.appendChild(mThumb);
-      });
-    }
-
-    function updateHptGallery() {
-      const currentPhoto = hptPhotos[hptIndex];
-      const textCounter = `${hptIndex + 1} / ${hptPhotos.length}`;
-      const captionText = currentPhoto.label[currentLang] || currentPhoto.label.es;
-
-      const cardImg = document.getElementById('hpt-img');
-      const cardCounter = document.getElementById('hpt-counter');
-
-      if (cardImg && cardCounter) {
-        cardImg.src = currentPhoto.src;
-        cardCounter.textContent = textCounter;
-      }
-
-      const modalImg = document.getElementById('m-img');
-      const modalCounter = document.getElementById('m-counter');
-      const modalCaption = document.getElementById('m-caption');
-
-      if (modalImg && modalCounter && modalCaption) {
-        modalImg.src = currentPhoto.src;
-        modalCounter.textContent = textCounter;
-        modalCaption.textContent = captionText;
-      }
-
-      document.querySelectorAll('#hpt-card-thumbs .thumb-item').forEach((el, i) => {
-        el.classList.toggle('active', i === hptIndex);
-      });
-
-      document.querySelectorAll('#m-thumbs .modal-thumb').forEach((el, i) => {
-        el.classList.toggle('active', i === hptIndex);
-      });
-    }
-
-    function prevHptPhoto() {
-      hptIndex = (hptIndex - 1 + hptPhotos.length) % hptPhotos.length;
-      updateHptGallery();
-    }
-
-    function nextHptPhoto() {
-      hptIndex = (hptIndex + 1) % hptPhotos.length;
-      updateHptGallery();
-    }
-
-    function openPlaceholderModal(cardNumber) {
-      modalType = 'placeholder';
-      placeholderCardNumber = cardNumber;
-
-      updateModalLanguage();
-
-      document.getElementById('m-gallery-wrap').style.display = 'none';
-      document.getElementById('m-caption').style.display = 'none';
-      document.getElementById('m-thumbs').style.display = 'none';
-      document.getElementById('m-details-grid').style.display = 'none';
-      document.getElementById('m-placeholder-message').style.display = 'block';
-      document.getElementById('m-wa-btn').style.display = 'none';
-
-      document.getElementById('hpt-modal').classList.add('open');
-      document.getElementById('hpt-modal').setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function openHptModal(startIdx = 0) {
-      modalType = 'hpt';
-      hptIndex = startIdx;
-
-      updateModalLanguage();
-
-      document.getElementById('m-gallery-wrap').style.display = '';
-      document.getElementById('m-caption').style.display = '';
-      document.getElementById('m-thumbs').style.display = '';
-      document.getElementById('m-details-grid').style.display = '';
-      document.getElementById('m-placeholder-message').style.display = 'none';
-      document.getElementById('m-wa-btn').style.display = '';
-
-      updateHptGallery();
-
-      document.getElementById('hpt-modal').classList.add('open');
-      document.getElementById('hpt-modal').setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function updateModalLanguage() {
-      const t = translations[currentLang] || translations.es;
-
-      if (modalType === 'placeholder') {
-        document.getElementById('m-zone').textContent = t.placeholderZone;
-        document.getElementById('m-title').textContent = placeholderCardNumber === 1 ? t.placeholderCard1Title : t.placeholderCard3Title;
-        document.getElementById('m-placeholder-title').textContent = t.placeholderTitle;
-        document.getElementById('m-placeholder-text').textContent = t.placeholderText;
-      } else {
-        document.getElementById('m-zone').textContent = t.mZone;
-        document.getElementById('m-title').textContent = t.mTitle;
-
-        document.getElementById('m-d1-title').textContent = t.mD1Title;
-        document.getElementById('m-d1-text').textContent = t.mD1Text;
-
-        document.getElementById('m-d2-title').textContent = t.mD2Title;
-        document.getElementById('m-d2-text').textContent = t.mD2Text;
-
-        document.getElementById('m-d3-title').textContent = t.mD3Title;
-        document.getElementById('m-d3-text').textContent = t.mD3Text;
-
-        document.getElementById('m-wa-btn').textContent = t.mWaBtn;
-      }
-
-      document.getElementById('m-close-btn').textContent = t.mCloseBtn;
-    }
-
-    function closeHptModal() {
-      document.getElementById('hpt-modal').classList.remove('open');
-      document.getElementById('hpt-modal').setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      modalType = 'closed';
-    }
-
-    function closeHptModalOnBackdrop(event) {
-      if (event.target.id === 'hpt-modal') {
-        closeHptModal();
-      }
-    }
-
-    function whatsappUrl(message) {
-      return 'https://wa.me/595981754632?text=' + encodeURIComponent(message);
-    }
-
-    function updateWhatsAppLinks() {
-      const messages = {
-        es: {
-          general: 'Hola Oscar, visité tu página y quiero conversar sobre oportunidades inmobiliarias en Paraguay.',
-          home: 'Hola Oscar, me interesa recibir más información sobre Home Palace Tower (USD 125.000).',
-          details: 'Hola Oscar, vi la ficha de Home Palace Tower (USD 125.000) y quiero más detalles.',
-          rent: 'Hola Oscar, quiero pedir opciones de inversión para renta en Asunción o Gran Asunción.',
-          budget: 'Hola Oscar, estoy buscando otras unidades o proyectos con un presupuesto distinto.',
-          tailored: 'Hola Oscar, quiero recibir otras opciones inmobiliarias disponibles a medida.'
-        },
-
-        pt: {
-          general: 'Olá Oscar, visitei sua página e gostaria de conversar sobre oportunidades imobiliárias no Paraguai.',
-          home: 'Olá Oscar, gostaria de receber mais informações sobre o Home Palace Tower (USD 125.000).',
-          details: 'Olá Oscar, vi a ficha do Home Palace Tower (USD 125.000) e gostaria de mais detalhes.',
-          rent: 'Olá Oscar, gostaria de receber opções de investimento para renda em Assunção ou Grande Assunção.',
-          budget: 'Olá Oscar, procuro outras unidades ou empreendimentos com um orçamento diferente.',
-          tailored: 'Olá Oscar, gostaria de receber outras opções imobiliárias sob medida.'
-        },
-
-        en: {
-          general: 'Hello Oscar, I visited your website and would like to discuss real estate opportunities in Paraguay.',
-          home: 'Hello Oscar, I would like more information about Home Palace Tower (USD 125,000).',
-          details: 'Hello Oscar, I viewed the Home Palace Tower listing (USD 125,000) and would like more details.',
-          rent: 'Hello Oscar, I would like investment property options for rental income in Asunción or Greater Asunción.',
-          budget: 'Hello Oscar, I am looking for other units or developments within a different budget.',
-          tailored: 'Hello Oscar, I would like to receive tailored real estate options.'
-        }
-      };
-
-      const m = messages[currentLang] || messages.es;
-
-      const links = {
-        'hero-cta': m.general,
-        'c2-btn': m.home,
-        'm-wa-btn': m.details,
-        'req-opt1': m.rent,
-        'req-opt2': m.budget,
-        'req-opt3': m.tailored
-      };
-
-      Object.entries(links).forEach(([id, message]) => {
-        const link = document.getElementById(id);
-        if (link) link.href = whatsappUrl(message);
-      });
-    }
-
-    const translations = {
-      es: {
-        headerSub: "Asesor especializado en inversiones inmobiliarias en Paraguay",
-        headerSupport: "Con respaldo de SkyOne Real Estate",
-        badge: "Inversión inmobiliaria en Paraguay",
-        heroTitle: "Invertí en Paraguay. Descubrí nuevas oportunidades inmobiliarias.",
-        heroDesc: "Acompaño a inversores paraguayos e internacionales en la identificación y evaluación de oportunidades inmobiliarias en Paraguay. Accedé a propiedades, desarrollos inmobiliarios y alternativas de inversión con asesoramiento personalizado y respaldo de SkyOne Real Estate.",
-        heroCta: "Conversemos sobre tu próxima inversión",
-        heroSecondary: "Explorar oportunidades",
-        portraitRole: "Especialista en inversiones inmobiliarias",
-        pillarsTag: "Enfoque de Trabajo",
-        pillarsTitle: "Mi enfoque de asesoramiento",
-        p1Title: "Ubicación y Valorización",
-        p1Desc: "Selección de zonas con conectividad, movimiento comercial y proyección de crecimiento en Asunción y Gran Asunción.",
-        p2Title: "Renta y Claridad Operativa",
-        p2Desc: "Evaluación práctica de cada opción considerando renta estimada, áreas comunes, churrasqueira y despesas mensuales.",
-        p3Title: "Atención Directa",
-        p3Desc: "Acompañamiento cercano desde la selección de opciones y visitas hasta el cierre de la operación.",
-        propsTag: "Portafolio Destacado",
-        propsTitle: "Opciones Disponibles",
-        c1Zone: "Próxima incorporación",
-        c1Title: "Oportunidad inmobiliaria",
-        c1Price: "Ficha en preparación",
-        c1F1: "La propiedad será publicada próximamente.",
-        c1F2: "Se incluirán ubicación y características.",
-        c1F3: "La ficha tendrá información para evaluar.",
-        c1Btn: "Ver información",
-        c2Zone: "Eje Corporativo • Asunción",
-        c2Title: "Home Palace Tower (Piso 5 + Cochera)",
-        c2Price: "USD 125.000",
-        c2F1: "1 dorm · 1 baño · 47,91 m² totales (balcón + cochera piso 3)",
-        c2F2: "Amoblado completo + doble monitor 27 pulgadas y escritorio regulable",
-        c2F3: "Renta conv. 6,4%–7,1% neto anual · Temp. 5,9% neto anual",
-        c2DetailBtn: "Ver ficha completa y 9 fotos",
-        c2Btn: "Consultar por WhatsApp",
-        c3Zone: "Próxima incorporación",
-        c3Title: "Oportunidad inmobiliaria",
-        c3Price: "Ficha en preparación",
-        c3F1: "La propiedad será publicada próximamente.",
-        c3F2: "Se incluirán ubicación y características.",
-        c3F3: "La ficha tendrá información para evaluar.",
-        c3Btn: "Ver información",
-        reqTag: "Búsqueda a Medida",
-        reqTitle: "¿Buscás otro monto, tipología o zona? Pedime opciones",
-        reqDesc: "Si estas opciones no se ajustan exactamente a lo que necesitás, decime qué buscás —presupuesto, cantidad de dormitorios, objetivo de renta o zona en Asunción y Gran Asunción— y te preparo alternativas alineadas a tu criterio.",
-        reqOpt1: "Pedir opciones para inversión y renta",
-        reqOpt2: "Consultar por otro presupuesto o tipología",
-        reqOpt3: "Solicitar opciones a medida por WhatsApp",
-        placeholderZone: "Próxima incorporación",
-        placeholderCard1Title: "Oportunidad inmobiliaria",
-        placeholderCard3Title: "Oportunidad inmobiliaria",
-        placeholderTitle: "Ficha en preparación",
-        placeholderText: "Esta oportunidad todavía no fue incorporada al portafolio. Cuando se seleccione la propiedad, publicaremos aquí su ubicación, precio, superficies, características, fotografías y condiciones disponibles.",
-        mZone: "Eje Corporativo • Asunción",
-        mTitle: "Home Palace Tower — Piso 5 + Cochera Piso 3",
-        mD1Title: "Unidad y Superficie",
-        mD1Text: "Av. San Martín y San Juan XXIII (a 100 m del Shopping del Sol). 47,91 m² totales (43,90 m² propios + 4,01 m² balcón), 1 dorm, 1 baño y cochera en Piso 3.",
-        mD2Title: "Equipamiento Listo",
-        mD2Text: "Amoblado completo, blanquería, cocina equipada y estación de trabajo con doble monitor de 27 pulgadas y escritorio regulable.",
-        mD3Title: "Referencia de Renta (ACM)",
-        mD3Text: "Inversión USD 125.000. Convencional (Gs. 5.000.000–5.500.000/mes, 11 meses): 6,4%–7,1% neto anual. Temporal (69% ocup.): 5,9% neto anual.",
-        mCloseBtn: "Volver al portafolio",
-        mWaBtn: "Consultar por WhatsApp"
-      },
-
-      pt: {
-        headerSub: "Assessor especializado em investimentos imobiliários no Paraguai",
-        headerSupport: "Com o respaldo da SkyOne Real Estate",
-        badge: "Investimento imobiliário no Paraguai",
-        heroTitle: "Invista no Paraguai. Descubra novas oportunidades imobiliárias.",
-        heroDesc: "Acompanho investidores paraguaios e internacionais na identificação e avaliação de oportunidades imobiliárias no Paraguai. Conheça imóveis, empreendimentos e alternativas de investimento com assessoria personalizada e o respaldo da SkyOne Real Estate.",
-        heroCta: "Vamos conversar sobre seu próximo investimento",
-        heroSecondary: "Explorar oportunidades",
-        portraitRole: "Especialista em investimentos imobiliários",
-        pillarsTag: "Diretrizes de Atuação",
-        pillarsTitle: "Por que trabalhar conosco",
-        p1Title: "Localização e Valorização",
-        p1Desc: "Seleção de regiões com acesso, movimento comercial e potencial de crescimento em Assunção e Grande Assunção.",
-        p2Title: "Renda e Clareza Operacional",
-        p2Desc: "Análise prática de cada opção avaliando locação estimada, áreas comuns, churrasqueira e despesas mensais.",
-        p3Title: "Atendimento Direto",
-        p3Desc: "Acompanhamento próximo da escolha das opções e visitas até o fechamento do negócio.",
-        propsTag: "Portfólio em Destaque",
-        propsTitle: "Opções Disponíveis",
-        c1Zone: "Em breve",
-        c1Title: "Oportunidade imobiliária",
-        c1Price: "Ficha em preparação",
-        c1F1: "O imóvel será publicado em breve.",
-        c1F2: "Localização e características serão incluídas.",
-        c1F3: "A ficha terá informações para avaliação.",
-        c1Btn: "Ver informações",
-        c2Zone: "Eixo Corporativo • Assunção",
-        c2Title: "Home Palace Tower (5º Andar + Vaga)",
-        c2Price: "USD 125.000",
-        c2F1: "1 dorm · 1 banh · 47,91 m² totais (varanda + vaga 3º andar)",
-        c2F2: "Mobiliado completo + monitor duplo 27 polegadas e mesa regulável",
-        c2F3: "Renda conv. 6,4%–7,1% líq./ano · Temp. 5,9% líq./ano",
-        c2DetailBtn: "Ver ficha completa e 9 fotos",
-        c2Btn: "Consultar no WhatsApp",
-        c3Zone: "Em breve",
-        c3Title: "Oportunidade imobiliária",
-        c3Price: "Ficha em preparação",
-        c3F1: "O imóvel será publicado em breve.",
-        c3F2: "Localização e características serão incluídas.",
-        c3F3: "A ficha terá informações para avaliação.",
-        c3Btn: "Ver informações",
-        reqTag: "Busca Sob Medida",
-        reqTitle: "Procura outro valor, tipologia ou região? Peça opções",
-        reqDesc: "Se estas opções não atendem exatamente ao que você precisa, me diga o que procura —orçamento, dormitórios, objetivo de renda ou região em Assunção e Grande Assunção— e separo alternativas alinhadas ao seu perfil.",
-        reqOpt1: "Pedir opções para investimento e renda",
-        reqOpt2: "Consultar por outro orçamento ou tipologia",
-        reqOpt3: "Solicitar opções sob medida no WhatsApp",
-        placeholderZone: "Em breve",
-        placeholderCard1Title: "Oportunidade imobiliária",
-        placeholderCard3Title: "Oportunidade imobiliária",
-        placeholderTitle: "Ficha em preparação",
-        placeholderText: "Esta oportunidade ainda não foi incluída no portfólio. Quando o imóvel for selecionado, publicaremos aqui sua localização, preço, áreas, características, fotos e condições disponíveis.",
-        mZone: "Eixo Corporativo • Assunção",
-        mTitle: "Home Palace Tower — 5º Andar + Vaga 3º Andar",
-        mD1Title: "Unidade e Metragem",
-        mD1Text: "Av. San Martín e San Juan XXIII (a 100 m do Shopping del Sol). 47,91 m² totais (43,90 m² privativos + 4,01 m² varanda), 1 dorm, 1 banh e vaga no 3º andar.",
-        mD2Title: "Pronto para Operar",
-        mD2Text: "Mobiliado completo, enxoval, cozinha equipada e estação de trabalho com monitor duplo de 27 polegadas e mesa regulável.",
-        mD3Title: "Referência de Renda (ACM)",
-        mD3Text: "Investimento USD 125.000. Convencional (Gs. 5.000.000–5.500.000/mês, 11 meses): 6,4%–7,1% líq./ano. Temporada (69% ocup.): 5,9% líq./ano.",
-        mCloseBtn: "Voltar ao portfólio",
-        mWaBtn: "Consultar no WhatsApp"
-      },
-
-      en: {
-        headerSub: "Advisor specializing in real estate investment in Paraguay",
-        headerSupport: "Backed by SkyOne Real Estate",
-        badge: "Real estate investment in Paraguay",
-        heroTitle: "Invest in Paraguay. Discover new real estate opportunities.",
-        heroDesc: "I help Paraguayan and international investors identify and evaluate real estate opportunities in Paraguay. Explore properties, developments and investment alternatives with personalized guidance and the backing of SkyOne Real Estate.",
-        heroCta: "Let’s discuss your next investment",
-        heroSecondary: "Explore opportunities",
-        portraitRole: "Real Estate Investment Specialist",
-        pillarsTag: "Our Approach",
-        pillarsTitle: "My advisory approach",
-        p1Title: "Location & Appreciation",
-        p1Desc: "Selection of areas with strong connectivity, commercial activity, and growth potential across Asunción and Greater Asunción.",
-        p2Title: "Rental & Cost Clarity",
-        p2Desc: "Practical review of each option considering estimated rent, shared amenities, grill area, and monthly building fees.",
-        p3Title: "Direct Support",
-        p3Desc: "Hands-on guidance from property selection and tours through closing.",
-        propsTag: "Featured Portfolio",
-        propsTitle: "Available Options",
-        c1Zone: "Coming soon",
-        c1Title: "Real estate opportunity",
-        c1Price: "Details coming soon",
-        c1F1: "This property will be listed soon.",
-        c1F2: "Location and features will be provided.",
-        c1F3: "The listing will include evaluation details.",
-        c1Btn: "View information",
-        c2Zone: "Corporate Axis • Asunción",
-        c2Title: "Home Palace Tower (5th Floor + Parking)",
-        c2Price: "USD 125.000",
-        c2F1: "1 bed · 1 bath · 47.91 m² total (balcony + 3rd-floor parking)",
-        c2F2: "Fully furnished + dual 27 inch monitors & sit-stand desk",
-        c2F3: "Conv. rent 6.4%–7.1% net/yr · Short-term 5.9% net/yr",
-        c2DetailBtn: "View full sheet & 9 photos",
-        c2Btn: "Inquire on WhatsApp",
-        c3Zone: "Coming soon",
-        c3Title: "Real estate opportunity",
-        c3Price: "Details coming soon",
-        c3F1: "This property will be listed soon.",
-        c3F2: "Location and features will be provided.",
-        c3F3: "The listing will include evaluation details.",
-        c3Btn: "View information",
-        reqTag: "Tailored Search",
-        reqTitle: "Looking for another budget, layout, or area? Request options",
-        reqDesc: "If these listings do not match your exact needs, share what you are looking for —budget, bedroom count, rental goal, or area in Asunción and Greater Asunción— and I will curate options tailored to your criteria.",
-        reqOpt1: "Request rental & investment options",
-        reqOpt2: "Ask for another budget or property type",
-        reqOpt3: "Request tailored options on WhatsApp",
-        placeholderZone: "Coming soon",
-        placeholderCard1Title: "Real estate opportunity",
-        placeholderCard3Title: "Real estate opportunity",
-        placeholderTitle: "Details coming soon",
-        placeholderText: "This opportunity has not yet been added to the portfolio. Once the property is selected, this page will include its location, price, areas, features, photos and available terms.",
-        mZone: "Corporate Axis • Asunción",
-        mTitle: "Home Palace Tower — 5th Floor + 3rd-Floor Parking",
-        mD1Title: "Unit & Size",
-        mD1Text: "Av. San Martín & San Juan XXIII (100 m from Shopping del Sol). 47.91 m² total (43.90 m² interior + 4.01 m² balcony), 1 bed, 1 bath, 3rd-floor parking.",
-        mD2Title: "Turnkey Setup",
-        mD2Text: "Fully furnished, linens, equipped kitchen, and workstation with dual 27 inch monitors and sit-stand desk.",
-        mD3Title: "Rental Benchmark (CMA)",
-        mD3Text: "Investment USD 125,000. Long-term (Gs. 5,000,000–5,500,000/mo, 11 mos): 6.4%–7.1% net/yr. Short-term (69% occ.): 5.9% net/yr.",
-        mCloseBtn: "Back to portfolio",
-        mWaBtn: "Inquire on WhatsApp"
-      }
-    };
-
-    function setLang(lang) {
-      currentLang = lang;
-      const t = translations[lang] || translations.es;
-
-      document.documentElement.lang = lang;
-
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-
-      document.getElementById('header-sub').textContent = t.headerSub;
-      document.getElementById('header-support').textContent = t.headerSupport;
-      document.getElementById('hero-badge').textContent = t.badge;
-      document.getElementById('hero-title').innerHTML = t.heroTitle;
-      document.getElementById('hero-desc').textContent = t.heroDesc;
-      document.getElementById('hero-cta').textContent = t.heroCta;
-      document.getElementById('hero-secondary').textContent = t.heroSecondary;
-      document.getElementById('portrait-role').textContent = t.portraitRole;
-
-      document.getElementById('pillars-tag').textContent = t.pillarsTag;
-      document.getElementById('pillars-title').textContent = t.pillarsTitle;
-      document.getElementById('p1-title').textContent = t.p1Title;
-      document.getElementById('p1-desc').textContent = t.p1Desc;
-      document.getElementById('p2-title').textContent = t.p2Title;
-      document.getElementById('p2-desc').textContent = t.p2Desc;
-      document.getElementById('p3-title').textContent = t.p3Title;
-      document.getElementById('p3-desc').textContent = t.p3Desc;
-
-      document.getElementById('props-tag').textContent = t.propsTag;
-      document.getElementById('props-title').textContent = t.propsTitle;
-
-      document.getElementById('c1-zone').textContent = t.c1Zone;
-      document.getElementById('c1-title').textContent = t.c1Title;
-      document.getElementById('c1-price').textContent = t.c1Price;
-      document.getElementById('c1-f1').textContent = t.c1F1;
-      document.getElementById('c1-f2').textContent = t.c1F2;
-      document.getElementById('c1-f3').textContent = t.c1F3;
-      document.getElementById('c1-btn').textContent = t.c1Btn;
-
-      document.getElementById('c2-zone').textContent = t.c2Zone;
-      document.getElementById('c2-title').textContent = t.c2Title;
-      document.getElementById('c2-price').textContent = t.c2Price;
-      document.getElementById('c2-f1').textContent = t.c2F1;
-      document.getElementById('c2-f2').textContent = t.c2F2;
-      document.getElementById('c2-f3').textContent = t.c2F3;
-      document.getElementById('c2-detail-btn').textContent = t.c2DetailBtn;
-      document.getElementById('c2-btn').textContent = t.c2Btn;
-
-      document.getElementById('c3-zone').textContent = t.c3Zone;
-      document.getElementById('c3-title').textContent = t.c3Title;
-      document.getElementById('c3-price').textContent = t.c3Price;
-      document.getElementById('c3-f1').textContent = t.c3F1;
-      document.getElementById('c3-f2').textContent = t.c3F2;
-      document.getElementById('c3-f3').textContent = t.c3F3;
-      document.getElementById('c3-btn').textContent = t.c3Btn;
-
-      document.getElementById('req-tag').textContent = t.reqTag;
-      document.getElementById('req-title').textContent = t.reqTitle;
-      document.getElementById('req-desc').textContent = t.reqDesc;
-      document.getElementById('req-opt1').textContent = t.reqOpt1;
-      document.getElementById('req-opt2').textContent = t.reqOpt2;
-      document.getElementById('req-opt3').textContent = t.reqOpt3;
-
-      updateModalLanguage();
-      updateWhatsAppLinks();
-      updateHptGallery();
-    }
-
-    renderThumbnails();
-    updateHptGallery();
-    updateWhatsAppLinks();
-
-    document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape' && document.getElementById('hpt-modal').classList.contains('open')) {
-        closeHptModal();
-      }
-    });
-  </script>
-</body>
-</html>
+          <span class="section-tag" id="req
