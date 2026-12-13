@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oscar Benítez | Asesoría Inmobiliaria e Inversiones en Paraguay</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --whatsapp: #22c55e;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .hero {
+      padding: 48px 0 36px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #052e16;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin: 28px 0 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Oscar Benítez</h1>
+        <p data-i18n="role">Asesor Inmobiliario e Inversiones · SkyOne Black · Paraguay</p>
+      </div>
+      <div class="lang-switch" aria-label="Selector de idioma">
+        <button class="lang-btn active" onclick="setLang('es', this)">ES</button>
+        <button class="lang-btn" onclick="setLang('pt', this)">PT</button>
+        <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h2 data-i18n="heroTitle">Inversiones inmobiliarias estratégicas en Asunción y Gran Asunción</h2>
+        <p data-i18n="heroDesc">
+          Acompañamiento directo para inversores y familias que buscan propiedades con respaldo legal, análisis de rentabilidad y acceso a desarrollos seleccionados en Paraguay.
+        </p>
+        <div class="actions">
+          <a class="btn btn-wa" href="https://wa.me/595981754632" target="_blank" rel="noopener noreferrer" data-i18n="ctaWa">
+            Consultar por WhatsApp
+          </a>
+          <a class="btn btn-outline" href="#propiedades" data-i18n="ctaProps">
+            Ver oportunidades
+          </a>
+        </div>
+      </section>
+
+      <h2 id="propiedades" class="section-title" data-i18n="propsTitle">Oportunidades seleccionadas</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag" data-i18n="tagFeatured">Destacado</span>
+            <h3>Home Palace Tower</h3>
+            <p data-i18n="card1Desc">
+              Propuesta residencial e inversión en ubicación estratégica con proyección de demanda y amenities completos.
+            </p>
+          </div>
+          <a class="card-link" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20quiero%20informaci%C3%B3n%20sobre%20Home%20Palace%20Tower" target="_blank" rel="noopener noreferrer" data-i18n="askInfo">
+            Solicitar dossier →
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag" data-i18n="tagAdvisory">Asesoría</span>
+            <h3 data-i18n="card2Title">Asesoría para Inversores</h3>
+            <p data-i18n="card2Desc">
+              Evaluación de renta, liquidez y zonas de crecimiento en Asunción, San Lorenzo, Luque y Fernando de la Mora.
+            </p>
+          </div>
+          <a class="card-link" href="https://wa.me/595981754632?text=Hola%20Oscar%2C%20quiero%20asesor%C3%ADa%20de%20inversi%C3%B3n%20en%20Paraguay" target="_blank" rel="noopener noreferrer" data-i18n="askInfo">
+            Solicitar dossier →
+          </a>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <span>Oscar Benítez · Tel / WhatsApp: +595 981 754 632</span>
+      <span>oscarbenitezpy.github.io</span>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      es: {
+        role: "Asesor Inmobiliario e Inversiones · SkyOne Black · Paraguay",
+        heroTitle: "Inversiones inmobiliarias estratégicas en Asunción y Gran Asunción",
+        heroDesc: "Acompañamiento directo para inversores y familias que buscan propiedades con respaldo legal, análisis de rentabilidad y acceso a desarrollos seleccionados en Paraguay.",
+        ctaWa: "Consultar por WhatsApp",
+        ctaProps: "Ver oportunidades",
+        propsTitle: "Oportunidades seleccionadas",
+        tagFeatured: "Destacado",
+        card1Desc: "Propuesta residencial e inversión en ubicación estratégica con proyección de demanda y amenities completos.",
+        tagAdvisory: "Asesoría",
+        card2Title: "Asesoría para Inversores",
+        card2Desc: "Evaluación de renta, liquidez y zonas de crecimiento en Asunción, San Lorenzo, Luque y Fernando de la Mora.",
+        askInfo: "Solicitar dossier →"
+      },
+      pt: {
+        role: "Assessor Imobiliário e Investimentos · SkyOne Black · Paraguai",
+        heroTitle: "Investimentos imobiliários estratégicos em Assunção e Grande Assunção",
+        heroDesc: "Atendimento direto para investidores e famílias que buscam imóveis com segurança jurídica, análise de rentabilidade e empreendimentos selecionados no Paraguai.",
+        ctaWa: "Falar no WhatsApp",
+        ctaProps: "Ver oportunidades",
+        propsTitle: "Oportunidades selecionadas",
+        tagFeatured: "Destaque",
+        card1Desc: "Opção residencial e de investimento em localização estratégica com demanda consistente e infraestrutura completa.",
+        tagAdvisory: "Consultoria",
+        card2Title: "Consultoria para Investidores",
+        card2Desc: "Análise de renda, liquidez e regiões de crescimento em Assunção, San Lorenzo, Luque e Fernando de la Mora.",
+        askInfo: "Solicitar informações →"
+      },
+      en: {
+        role: "Real Estate & Investment Advisor · SkyOne Black · Paraguay",
+        heroTitle: "Strategic real estate investments in Asunción and Greater Asunción",
+        heroDesc: "Direct advisory for investors and families looking for vetted properties, yield analysis, and curated developments across Paraguay.",
+        ctaWa: "Chat on WhatsApp",
+        ctaProps: "View opportunities",
+        propsTitle: "Featured opportunities",
+        tagFeatured: "Featured",
+        card1Desc: "Residential and investment option in a prime location with strong rental demand and full amenities.",
+        tagAdvisory: "Advisory",
+        card2Title: "Investor Advisory",
+        card2Desc: "Yield, liquidity, and growth-zone evaluation across Asunción, San Lorenzo, Luque, and Fernando de la Mora.",
+        askInfo: "Request details →"
+      }
+    };
+
+    function setLang(lang, btn) {
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+      if (!dict) return;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+  </script>
+</body>
+</html>
